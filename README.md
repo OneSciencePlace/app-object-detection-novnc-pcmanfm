@@ -341,9 +341,11 @@ go under `$TMPDIR/<session directory name>/`, not in the small private `/tmp`.
 The image's `/tmp/...` values are fallbacks, replaced at start while still in
 effect; a value the job sets is kept.
 
-**No setuid or setgid files.** The build strips them and fails if any remain:
+**No setuid or setgid files.** The build strips them and warns if any remain:
 `/etc/passwd` is group-writable (for `--user "$(id -u):0"`), and under Docker
-without `no-new-privileges` that plus a setuid `su` is a way to root.
+without `no-new-privileges` that plus a setuid `su` is a way to root. An image
+with setuid files fails its validation, so it is not offered on shared-account
+systems.
 
 **A venv rather than `--break-system-packages`.** Ubuntu marks its system
 Python externally-managed (PEP 668). `/opt/venv` keeps the detector's pinned
