@@ -77,8 +77,9 @@ thumbnails; open one and the arrow keys flip between them at the same size.
 **Closing the tab does not end the session.** Open the same link again and
 your windows are where you left them.
 
-To end it, log out: the *Log out* icon on the desktop, `end-session` in a
-terminal, or Ctrl+Alt+Del from noVNC's side menu. Under Docker the container
+To end it: **End session** in the box at the bottom right of the page (which
+also shows the time left), the *Log out* icon on the desktop, `end-session` in
+a terminal, or Ctrl+Alt+Del from noVNC's side menu. Under Docker the container
 then stops.
 
 ## On OSP

@@ -57,5 +57,6 @@ Type the detection command with the name of an image; results appear beside it.
 The guide in your home folder has the short version of everything else.
 
 Closing the browser tab only steps away — reopen the link and your windows are
-where you left them. When you are genuinely finished, use *Log out* on the
-desktop, which closes the session properly.
+where you left them. When you are genuinely finished, use *End session* in the
+box at the bottom right, which also shows the time left, or *Log out* on the
+desktop; either closes the session properly.

@@ -118,9 +118,11 @@ user runs never hold the token. Output reaches the job's stderr with a
 `[name] ` prefix; fluxbox's own messages go to `fluxbox.log` in the session
 directory.
 
-**Logging out.** *Log out*, `end-session` and Ctrl+Alt+Del all make fluxbox,
-the leader, quit. `end-session` reads the leader's pid from
-`$OSP_APP_SOCK_DIR/leader.pid`. It asks for confirmation through zenity when
+**Logging out.** Ctrl+Alt+Del makes fluxbox, the leader, quit. *Log out* and
+`end-session` ask the supervisor to end the session (SIGUSR1 to the pid in
+`$OSP_APP_SOCK_DIR/supervisor.pid`, a second after `end-session` exits), as
+the page's **End session** does; each ends the session with status `0`.
+`end-session` asks for confirmation through zenity when
 there is a display and takes `--force` when there is not; from a headless
 `docker exec` it does not ask. Closing the browser tab only detaches: Xvnc
 runs `-AlwaysShared`, so reopening the link returns to the same desktop.
